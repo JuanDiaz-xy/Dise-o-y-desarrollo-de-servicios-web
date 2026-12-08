@@ -28,4 +28,30 @@ public final class ValidadorUsuario {
         }
         return null;
     }
+
+    public static String validarPerfil(String nombre, String usuario, String correo) {
+        if (nombre == null || nombre.isBlank() || nombre.length() > 100) {
+            return "Escribe un nombre de máximo 100 caracteres.";
+        }
+        if (usuario == null || !USUARIO.matcher(usuario).matches()) {
+            return "El usuario debe tener entre 4 y 30 caracteres: letras, números, punto, guion o guion bajo.";
+        }
+        if (correo == null || correo.length() > 150 || !CORREO.matcher(correo).matches()) {
+            return "Introduce un correo electrónico válido.";
+        }
+        return null;
+    }
+
+    public static String validarCambioContrasena(String actual, String nueva, String confirmar) {
+        if (actual == null || actual.isEmpty()) return "Introduce tu contraseña actual.";
+        if (nueva == null || nueva.length() < 10 || nueva.length() > 72) {
+            return "La contraseña nueva debe tener entre 10 y 72 caracteres.";
+        }
+        if (!nueva.equals(confirmar)) return "Las contraseñas nuevas no coinciden.";
+        return null;
+    }
+
+    public static boolean rolPermitido(String rol) {
+        return "USUARIO".equals(rol) || "ADMIN".equals(rol);
+    }
 }

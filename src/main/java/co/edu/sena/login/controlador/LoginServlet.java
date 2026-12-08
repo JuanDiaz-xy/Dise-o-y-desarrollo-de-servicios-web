@@ -56,6 +56,10 @@ public class LoginServlet extends HttpServlet {
                 mostrarError(req, resp, "Usuario o contraseña incorrectos.");
                 return;
             }
+            if (!registro.usuario().isActivo()) {
+                mostrarError(req, resp, "Esta cuenta está desactivada.");
+                return;
+            }
             // Rota el ID para mitigar la fijación de sesión y guarda solo el perfil público.
             HttpSession sesion = req.getSession(true);
             req.changeSessionId();

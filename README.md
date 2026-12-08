@@ -74,3 +74,14 @@ Ruta de health check: `/health`. Esta ruta confirma la respuesta HTTP del servid
 Después de desplegar, comprobar registro en TiDB, acceso correcto e incorrecto, restricciones de sesión y rol, y cierre de sesión. El proyecto incluye pruebas unitarias en `src/test/java`.
 
 **Estado:** el código fuente está preparado para desplegarse; las pruebas en una instancia publicada de Render y la conexión de extremo a extremo con TiDB deben verificarse antes de declararlo operativo.
+
+## Módulos integrados GA8-220501096-AA1-EV02
+
+- `/perfil`: consulta y actualización de datos personales y cambio de contraseña con la contraseña actual.
+- `/admin`: listado y búsqueda de cuentas, edición de datos y rol, activación o desactivación.
+- Protección por rol en la interfaz y el servidor.
+- Protección CSRF en los formularios de perfil y administración.
+- Revalidación de la cuenta en cada ruta protegida; las cuentas desactivadas pierden la sesión activa.
+- Protección del último administrador activo.
+
+La tabla debe contener la columna `activo` definida en [sql/schema.sql](sql/schema.sql). Para una base existente, ejecutar primero [sql/migration_modulos_integrados.sql](sql/migration_modulos_integrados.sql) en un entorno aislado y obtener autorización antes de modificar producción. El script conserva todos los registros y asigna `activo = 1` a las cuentas existentes.
