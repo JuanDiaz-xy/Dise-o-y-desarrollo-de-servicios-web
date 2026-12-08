@@ -86,12 +86,15 @@ public class AdminServlet extends HttpServlet {
         }
         if ("ADMIN".equals(objetivo.getRol()) && objetivo.isActivo()
                 && (!"ADMIN".equals(rol) || !activo)
-                && dao.contarAdministradoresActivos() <= 1) {
+                && !dao.actualizarUsuarioProtegido(id, nombre, usuario, correo, rol, activo)) {
             req.setAttribute("error", "No se puede desactivar o degradar al último administrador activo.");
             cargar(req, resp, null);
             return;
         }
-        dao.actualizarUsuario(id, nombre, usuario, correo, rol, activo);
+        if (!("ADMIN".equals(objetivo.getRol()) && objetivo.isActivo()
+                && (!"ADMIN".equals(rol) || !activo))) {
+            dao.actualizarUsuario(id, nombre, usuario, correo, rol, activo);
+        }
         req.setAttribute("exito", "Usuario actualizado correctamente.");
         cargar(req, resp, null);
     }
