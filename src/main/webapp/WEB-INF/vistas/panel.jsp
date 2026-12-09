@@ -29,6 +29,7 @@
         <% if ("ADMIN".equals(usuario.getRol())) { %>
             <p><a href="<%= request.getContextPath() %>/admin">Abrir zona de administración →</a></p>
         <% } %>
+        <p><a href="<%= request.getContextPath() %>/perfil">Editar mi perfil →</a></p>
         <div class="alerta alerta-exito panel-info">✓ La sesión se controla desde el servidor y se invalida al cerrar sesión.</div>
     </main>
 </body>

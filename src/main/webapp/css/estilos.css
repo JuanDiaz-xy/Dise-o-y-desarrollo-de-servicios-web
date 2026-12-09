@@ -43,4 +43,18 @@ a:hover { text-decoration:underline; }
 .dato span { display:block; font-size:13px; color:var(--muted); margin-bottom:18px; }
 .dato strong { font-size:18px; overflow-wrap:anywhere; }
 .panel-info { margin-top:26px; }
+.perfil-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.form-seccion { background:white; border:1px solid var(--borde); border-radius:13px; padding:24px; }
+.busqueda { display:grid; grid-template-columns:1fr 180px; gap:12px; align-items:end; margin:24px 0; }
+.busqueda label { margin:0 0 8px; }
+.boton-inline { margin-top:0; }
+.tabla-admin { overflow-x:auto; background:white; border:1px solid var(--borde); border-radius:13px; }
+table { width:100%; border-collapse:collapse; min-width:760px; }
+th,td { padding:14px; border-bottom:1px solid var(--borde); text-align:left; vertical-align:top; }
+th { background:#eef3fb; font-size:12px; text-transform:uppercase; }
+.form-admin { width:280px; }
+.form-admin label { margin:10px 0 6px; }
+.form-admin input:not([type=hidden]):not([type=checkbox]),.form-admin select { width:100%; }
+.form-admin .check { display:flex; gap:8px; align-items:center; }
 @media (max-width:860px) { .layout { grid-template-columns:1fr; } .bienvenida { min-height:300px; padding:26px; } .bienvenida-contenido { padding:35px 0 10px; } .bienvenida h1 { font-size:35px; letter-spacing:-1px; } .bienvenida p { font-size:14px; } .puntos,.bienvenida small { display:none; } .form-area { padding:40px 24px; } .panel-grid { grid-template-columns:1fr; } }
+@media (max-width:860px) { .perfil-grid { grid-template-columns:1fr; } .busqueda { grid-template-columns:1fr; } .boton-inline { margin-top:8px; } }
