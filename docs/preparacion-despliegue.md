@@ -1,7 +1,7 @@
 # Preparación segura de migración y despliegue
 
-## Estado previo
-No se realizará ninguna operación de producción hasta recibir autorización explícita.
+## Estado de producción
+La autorización explícita para migración e integración fue recibida. Aun así, no se realizarán cambios productivos hasta verificar el esquema, la integridad de los datos y un mecanismo de recuperación en TiDB Cloud.
 
 ## Secuencia de migración
 1. Congelar temporalmente cambios administrativos no relacionados.
@@ -33,3 +33,10 @@ No se realizará ninguna operación de producción hasta recibir autorización e
 - 12 pruebas Maven ejecutadas, sin fallos.
 - Prueba concurrente real: nunca quedan cero administradores activos al desactivar dos administradores en paralelo.
 - Flujo HTTP sintético: registro, login correcto/incorrecto, perfil, contraseña, CSRF, rol, búsqueda y desactivación de sesión validados.
+
+## Verificación de producción — 8 de diciembre de 2026
+- Render CLI autenticado. El servicio `sena-login` usa Docker, observa `main` y tiene auto-deploy por commit habilitado.
+- El despliegue live consultado es `dep-dbv35lbrjlhs73e1rbrg`, commit `e7aa1f447c571cfb67f625b6d92add11e49f9413`; `/health` respondió HTTP 200. La pantalla de login aún muestra la evidencia GA7, por lo que este health check no valida los módulos nuevos.
+- Una solicitud de login con credenciales sintéticas no válidas obtuvo la respuesta normal de credenciales incorrectas, sin error SQL. Es una lectura de la aplicación desplegada; no creó ni modificó cuentas.
+- No se completó la autenticación de TiDB Cloud. No se verificaron el esquema actual, conteos/integridad ni backup/restaurabilidad. No se ejecutó SQL de producción, no se integró el PR y no se disparó un despliegue.
+- Intervención requerida: iniciar sesión en `https://tidbcloud.com/console/clusters` con la cuenta autorizada, completar SSO/MFA y habilitar acceso de lectura al cluster y a sus backups. Confirmar que corresponde a `sena_login` y presentar el estado de recuperación antes de continuar. No compartir credenciales por chat.
