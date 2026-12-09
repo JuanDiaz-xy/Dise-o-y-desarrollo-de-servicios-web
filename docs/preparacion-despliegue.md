@@ -1,7 +1,9 @@
 # Preparación segura de migración y despliegue
 
 ## Estado de producción
-La autorización explícita para migración e integración fue recibida. Aun así, no se realizarán cambios productivos hasta verificar el esquema, la integridad de los datos y un mecanismo de recuperación en TiDB Cloud.
+La autorización explícita para migración e integración fue recibida. El propietario informa que ejecutó manualmente la migración en TiDB Cloud el 8 de diciembre de 2026. **No volver a ejecutar la migración.** Antes de integrar o desplegar todavía se deben verificar independientemente el esquema, la integridad de los datos y un mecanismo de recuperación.
+
+Según la confirmación recibida: clúster `senajuanf`, instancia `10654449596311237459`, TiDB v8.5.3, base `sena_login`, tabla `usuarios`; `activo` fue creado con `ALTER TABLE`. El propietario reporta 2 usuarios antes y después, 2 activos y 0 inactivos. Estos resultados no se han inspeccionado directamente en TiDB Cloud.
 
 ## Secuencia de migración
 1. Congelar temporalmente cambios administrativos no relacionados.
@@ -38,5 +40,6 @@ La autorización explícita para migración e integración fue recibida. Aun as�
 - Render CLI autenticado. El servicio `sena-login` usa Docker, observa `main` y tiene auto-deploy por commit habilitado.
 - El despliegue live consultado es `dep-dbv35lbrjlhs73e1rbrg`, commit `e7aa1f447c571cfb67f625b6d92add11e49f9413`; `/health` respondió HTTP 200. La pantalla de login aún muestra la evidencia GA7, por lo que este health check no valida los módulos nuevos.
 - Una solicitud de login con credenciales sintéticas no válidas obtuvo la respuesta normal de credenciales incorrectas, sin error SQL. Es una lectura de la aplicación desplegada; no creó ni modificó cuentas.
-- No se completó la autenticación de TiDB Cloud. No se verificaron el esquema actual, conteos/integridad ni backup/restaurabilidad. No se ejecutó SQL de producción, no se integró el PR y no se disparó un despliegue.
-- Intervención requerida: iniciar sesión en `https://tidbcloud.com/console/clusters` con la cuenta autorizada, completar SSO/MFA y habilitar acceso de lectura al cluster y a sus backups. Confirmar que corresponde a `sena_login` y presentar el estado de recuperación antes de continuar. No compartir credenciales por chat.
+- El propietario informa que aplicó manualmente la migración y reporta que los conteos se conservaron. No se repitió la migración. El asistente no pudo autenticar en TiDB Cloud para comprobar la columna, conteos, integridad ni backup/restaurabilidad.
+- No se integró el PR ni se disparó un despliegue; Render sigue en el commit anterior. La integración permanece detenida hasta validar acceso de solo lectura al cluster correcto, los datos y un punto de recuperación restaurable.
+- Intervención requerida: iniciar sesión en `https://tidbcloud.com/console/clusters` con la cuenta autorizada, completar SSO/MFA y habilitar acceso de lectura al cluster `senajuanf` y a sus backups. Confirmar el estado de recuperación antes de continuar. No compartir credenciales por chat.
