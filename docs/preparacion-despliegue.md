@@ -39,7 +39,7 @@ Según la confirmación recibida: clúster `senajuanf`, instancia `1065444959631
 ## Verificación de producción — 8 de diciembre de 2026
 - Render CLI autenticado. El servicio `sena-login` usa Docker, observa `main` y tiene auto-deploy por commit habilitado.
 - El despliegue live consultado es `dep-dbv35lbrjlhs73e1rbrg`, commit `e7aa1f447c571cfb67f625b6d92add11e49f9413`; `/health` respondió HTTP 200. La pantalla de login aún muestra la evidencia GA7, por lo que este health check no valida los módulos nuevos.
-- Una solicitud de login con credenciales sintéticas no válidas obtuvo la respuesta normal de credenciales incorrectas, sin error SQL. Es una lectura de la aplicación desplegada; no creó ni modificó cuentas.
+- En la sesión previa a la migración manual comunicada, una solicitud de login con credenciales sintéticas no válidas obtuvo la respuesta normal de credenciales incorrectas, sin error SQL. Fue una lectura de la aplicación antigua; no creó ni modificó cuentas.
 - El propietario informa que aplicó manualmente la migración y reporta que los conteos se conservaron. No se repitió la migración. El asistente no pudo autenticar en TiDB Cloud para comprobar la columna, conteos, integridad ni backup/restaurabilidad.
 - No se integró el PR ni se disparó un despliegue; Render sigue en el commit anterior. La integración permanece detenida hasta validar acceso de solo lectura al cluster correcto, los datos y un punto de recuperación restaurable.
 - Intervención requerida: iniciar sesión en `https://tidbcloud.com/console/clusters` con la cuenta autorizada, completar SSO/MFA y habilitar acceso de lectura al cluster `senajuanf` y a sus backups. Confirmar el estado de recuperación antes de continuar. No compartir credenciales por chat.
